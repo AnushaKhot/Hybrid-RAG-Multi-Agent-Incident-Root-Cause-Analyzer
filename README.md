@@ -47,3 +47,17 @@ A production-style SRE diagnostic assistant built with **Python, LangGraph, Qdra
 | INC-002 (OOMKilled) | RB-204 | RB-204, RB-302, RB-101 | True | 9.9ms |
 | INC-003 (HTTP 500 DB Pool) | RB-302 | RB-302, RB-101, RB-405 | True | 10.9ms |
 | INC-004 (TLS Expired) | RB-405 | RB-405, RB-302, RB-101 | True | 10.1ms |
+
+
+
+
+## Demo
+
+### 1. FastAPI Request (`POST /analyze`)
+![API Request](assets/api_request.png)
+
+### 2. Root-Cause Analysis Response (`200 OK`)
+![API Response](assets/api_response.png)
+
+### 3. Evaluation Benchmark Output
+![Evaluation Results](assets/eval_results.png)
