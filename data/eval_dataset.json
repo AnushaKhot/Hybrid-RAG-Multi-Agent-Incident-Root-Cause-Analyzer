@@ -1,0 +1,22 @@
+[
+  {
+    "id": "INC-001",
+    "logs": "2026-12-30T10:14:22Z ERROR order-service - org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. KafkaTimeoutError on topic orders.v2 partition 3.",
+    "expected_rca": "Kafka consumer exceeded max.poll.interval.ms causing a rebalance storm (RB-101). Reduce max.poll.records, increase max.poll.interval.ms, or scale consumer group."
+  },
+  {
+    "id": "INC-002",
+    "logs": "2026-12-30T11:02:05Z WARN kubelet - Pod payment-worker-7d9f8b-xk2lp terminated: reason=OOMKilled exitCode=137. Memory usage reached 2048Mi limit during batch settlement.",
+    "expected_rca": "Container exceeded its Kubernetes memory limit resulting in Exit Code 137 / OOMKilled (RB-204). Check memory leaks/JVM heap and increase resources.limits.memory."
+  },
+  {
+    "id": "INC-003",
+    "logs": "2026-12-30T12:45:19Z ERROR checkout-api - HTTP 500 Internal Server Error on POST /v1/checkout. Caused by: SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30000ms.",
+    "expected_rca": "HTTP 500 caused by database connection pool exhaustion (RB-302). Kill blocking queries, inspect for N+1 queries or unclosed transactions, and tune pool limits."
+  },
+  {
+    "id": "INC-004",
+    "logs": "2026-12-30T14:18:44Z ERROR api-gateway - 502 Bad Gateway calling auth-service: x509: certificate has expired or is not yet valid: current time 2026-12-30T14:18:44Z is after 2026-12-29T23:59:59Z.",
+    "expected_rca": "Upstream TLS certificate for auth-service expired (RB-405). Verify with openssl, renew certificate via cert-manager, and restart pods to reload it."
+  }
+]
